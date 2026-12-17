@@ -1,16 +1,17 @@
 version=1
 id=3854723565
 title=I want this loot but I don't want to search or scroll it one by one
-description=This is for unc like me that don't want to read each row or type each item on a pile of container to find it.
-description=
-description=This worked on my heavily modded single player run. Here's the mods I tested with:
-description=[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2847184718] Proximity Inventory [/url]
-description=[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3410947298] Nested Container [/url]
-description=[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3437629766] CleanUI[/url]
-description=
-description=Here is the list of mods that I used: [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3837236234] Collection [/url]
-description=
-description=Workshop ID: 3854723565
+description=This is for unc like me that don't want to read each row or type each item on a pile of container to find it.
+description=
+description=This worked on my heavily modded single player run. Here's the mods I tested with:
+description=[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2847184718] Proximity Inventory [/url]
+description=[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3410947298] Nested Container [/url]
+description=[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3437629766] CleanUI[/url]
+description=[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3498294068] TwistonFire's Proximity [/url]
+description=
+description=GitHub [url=https://github.com/hausenlot/IWTLTBIDWTSOSIOBO]link[/url]
+description=
+description=Workshop ID: 3854723565
 description=Mod ID: IWTLTBIDWTSOSIOBO
 tags=Build 42;QoL
 visibility=public

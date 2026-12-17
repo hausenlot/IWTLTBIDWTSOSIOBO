@@ -1,69 +1,93 @@
 require "ISUI/ISInventoryPane"
 
-local WATCH_LIST_KEY = "LootThisWatchList"
-local watchList = { ["Base.SheetMetal"] = true }
+local WATCH_LIST_FILE = "watchlist.txt"
 local HIGHLIGHT_COLOR = { r = 1.0, g = 0.65, b = 0.1 }
 local refreshContainer = ISInventoryPane.refreshContainer
 local renderDetails = ISInventoryPane.renderdetails
 
-local function initializeWatchList()
-    local data = ModData.getOrCreate(WATCH_LIST_KEY)
-    if data.items == nil then
-        data.items = watchList
+local watchList = {}
+local watchListLoaded = false
+
+local function loadWatchList()
+    if watchListLoaded then return end
+
+    local storage = getModStorage()
+    if not storage then return end
+
+    if storage:exists(WATCH_LIST_FILE) then
+        local reader = storage:reader(WATCH_LIST_FILE)
+        if not reader then return end
+
+        local line = reader:readLine()
+        while line do
+            line = line:gsub("%s+", "")
+            if line ~= "" then
+                watchList[line] = true
+            end
+            line = reader:readLine()
+        end
+        reader:close()
     end
-    watchList = data.items
+
+    watchListLoaded = true
 end
 
-Events.OnInitGlobalModData.Add(initializeWatchList)
+local function saveWatchList()
+    if not watchListLoaded then return end
 
-local function toggleWatchedItem(_, fullType, item)
-    initializeWatchList()
-    if watchList[fullType] then
-        watchList[fullType] = nil
-    else
-        watchList[fullType] = true
+    local storage = getModStorage()
+    local writer = storage and storage:writer(WATCH_LIST_FILE)
+    if not writer then return end
+
+    for key in pairs(watchList) do
+        writer:write(key .. "\n")
     end
-    local container = item and item:getContainer()
-    if container then
-        container:setDrawDirty(true)
+    writer:close()
+end
+
+Events.OnGameStart.Add(loadWatchList)
+
+local function setWatched(_, selected, watched)
+    loadWatchList()
+    for _, item in ipairs(selected) do
+        watchList[item:getFullType()] = watched
+
+        local container = item:getContainer()
+        if container then
+            container:setDrawDirty(true)
+        end
     end
+    saveWatchList()
 end
 
 local function addWatchListContextOptions(playerNum, context, items)
-    local itemsByType = {}
-    local fullTypes = {}
-
+    local selected = {}
     for _, entry in ipairs(items) do
         if instanceof(entry, "InventoryItem") then
-            local fullType = entry:getFullType()
-            if itemsByType[fullType] == nil then
-                itemsByType[fullType] = entry
-                table.insert(fullTypes, fullType)
-            end
+            table.insert(selected, entry)
         elseif type(entry) == "table" and entry.items then
             for _, item in ipairs(entry.items) do
-                local fullType = item:getFullType()
-                if itemsByType[fullType] == nil then
-                    itemsByType[fullType] = item
-                    table.insert(fullTypes, fullType)
-                end
+                table.insert(selected, item)
             end
         end
     end
 
-    initializeWatchList()
-    for _, fullType in ipairs(fullTypes) do
-        local item = itemsByType[fullType]
-        local label
-        if watchList[fullType] then
-            label = "Remove from Loot This"
+    loadWatchList()
+    local canAdd = false
+    local canRemove = false
+    for _, item in ipairs(selected) do
+        if watchList[item:getFullType()] then
+            canRemove = true
         else
-            label = "Add to Loot This"
+            canAdd = true
         end
-        if #fullTypes > 1 then
-            label = label .. ": " .. item:getDisplayName()
-        end
-        context:addOption(label, nil, toggleWatchedItem, fullType, item)
+    end
+    
+    if canAdd then
+        context:addOption("Add to Loot This", nil, setWatched, selected, true)
+    end
+    if canRemove then
+        context:addOption("Remove from Loot This", nil, setWatched, selected, nil)
     end
 end
 

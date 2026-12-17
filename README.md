@@ -18,3 +18,11 @@ The code itself is very minimal
 4. Now we just need render a thin visible rect that is being drawned on visible row only. So if the item is collapsable it will draw the parent row only.
 
 This playlist help me alot: [SimKDT](https://www.youtube.com/playlist?list=PL91PT-Vd7Vhp_eBA8pE4hCXPcrxHWgr_E)
+
+Notes:
+
+1. First I noticed that Digital Watches has red and black and well I use ItemID to match those. Unfortunately I will not making a fix here.
+2. ~~The storage is actually not persistent, But since 42.23 has mod storage I will use that.~~
+3. ~~Selecting Multiple Items and opening the context menu shows a lot of entry for the Loot this which clutter the user's context menu, We need to minimize it~~
+4. ~~Remove the Placeholder for Sheet metal~~
+5. This doesn't work on Knox Inventory or even Viewpoint's Inventory(Haven't tested it on Viewpoint) No plans on adapting on both.
